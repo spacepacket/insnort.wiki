@@ -107,6 +107,11 @@ From here you should be able to go to the Kibana Dashboard page and load the Sno
 
 Have fun, and if you do not have a Savvius Insight device yet, you can buy them on Amazon at https://www.amazon.com/Savvius-Insight-Network-Monitoring-Appliance/dp/B016APSVP4
 
+Screenshot of Snort Dashboard in Kibana:
+
+![Snort Kibana Dashboard](https://raw.githubusercontent.com/spacepacket/hindsight/master/SnortDashboard.gif)
+
+
 
 
 
