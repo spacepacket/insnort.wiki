@@ -1,4 +1,4 @@
-Welcome to the hindsight wiki!
+Welcome to the insnort wiki!
 
 This repository contains instructions and the necessary files to turn Savvius Insight into an IDS/IPS with Snort. Although the specific integration is with a Savvius Insight device, it can also be used to create dashboards for snort events in any ELK installation. 
 
