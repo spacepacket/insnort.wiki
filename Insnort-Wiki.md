@@ -109,7 +109,7 @@ The Kibana UI might return an error. If so, Import the file again, and say yes t
 
 From here you should be able to go to the Kibana Dashboard page and load the Snort Dashboard, and hopefully be very happy with the result. This is really just a starting point though. There is other snort data available that is not being displayed in the snort dashboard. To explore the snort data go to the Kibana->Discover page and type type:snort into filter bar. This will limit the events to just the snort events. On any one of the events, click the little arrow next to the event, which will open it up and display all of the fields for the snort events. These are the fields that can be used in visualizations.
 
-To take the integration a step further with Savvius Insight, you can add the Snort Dashboard to the Dashboards panel that is on every Insight dashboard, and add the Dashboards Panel to the Snort Dashboard. This way, you can get to every dashboard from every dashboard. 
+To take the integration a step further with Savvius Insight, you can add the Snort Dashboard to the Dashboards panel that is on every Insight dashboard, and add the Dashboards Panel to the Snort Dashboard. This way, you can get to every dashboard from every dashboard. Yikes that was repetitive, but it will make sense once you have seen any of the Savvius Insight ELK dashboards.
 
 Have fun, and if you do not have a Savvius Insight device yet, you can buy them on Amazon at https://www.amazon.com/Savvius-Insight-Network-Monitoring-Appliance/dp/B016APSVP4
 
