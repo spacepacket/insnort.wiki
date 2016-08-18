@@ -8,6 +8,8 @@ ELK (Elasticsearch, Logstash, and Kibana) is an open source software stack for p
 
 Installing snort onto Savvius Insight is pretty straight forward. However, to be clear, this is not a detailed instruction guide on how to install and configure snort. There are many of those sites on the internet already. My go to is here: https://www.digitalocean.com/community/tutorials/how-to-install-elasticsearch-logstash-and-kibana-elk-stack-on-ubuntu-14-04.
 
+**Persist**
+
 But first, before installing any new software onto Savvius Insight, persist has to be enabled so that when the device is rebooted, the newly installed software will still be there. To enable persist, ssh into the device, open the file /boot/grub/menu.lst, and add the word PERSIST to the end of the kernel line as shown below.
 
 <pre>
@@ -23,7 +25,11 @@ title Savvius Insight 9.2.2 (9.2.2-13-v1)
 initrd /boot/initrd-insight-9.2.2-13-v1
 </pre>
 
-If you have upgraded your Savvius Insight to a new version, add PERSIST to the most recent entry, or to all of them. Save the file and reboot. This is important! Do not install anything until you reboot, or you will lose it. After the reboot, ssh or putty back into the device and run the following commands to install snort:
+If you have upgraded your Savvius Insight to a new version, add PERSIST to the most recent entry, or to all of them. Save the file and reboot. This is important! Do not install anything until you reboot, or you will lose it. 
+
+**Snort**
+
+After the reboot, ssh or putty back into the device and run the following commands to install snort:
 
 <pre>
 sudo apt-get update
@@ -35,6 +41,8 @@ This is also not a tutorial on snort, but here are the steps I used to configure
 <pre>
 08/16-15:29:14.083072  [**] [1:2925:3] INFO web bug 0x0 gif attempt [**] [Classification: Misc activity] [Priority: 3] {TCP} 162.248.16.24:80 -> 10.4.2.52:63901
 </pre>
+
+**Logstash**
 
 The next step is to configure logstash. We already have logstash installed, and it is already configured to parse csv logs from the savvius capture engine.  Now we are going to tell it what to do with our snort logs. In order to get logstash to pick up the snort logs and put them into the elasticsearch database you will need to put a SnortLogstash.conf file in the /etc/logstash/conf.d folder. The file does not have to be called snort.conf, but it makes sense to call it that. Describing the anatomy of a logstash configuration file is beyond the scope of this writing, so copy the following content into it, and save the file. The file is also part of the download called SnortLogstash.conf.
 
@@ -92,6 +100,8 @@ output {
 </pre>
 
 Since logstash is already running, restart logstash with the following command: “service logstash restart“. When you do this on Savvius Insight, logstash will be using SnortLogstash.conf file as well as the existing savvius.conf.
+
+**Kibana**
 
 Ok, now it is time to create some Kibana dashboards to display our Snort data. But before we create the Snort dashboard, lets teach Kibana about our new snort data. This is done be going to the Kibana->Settings->Indices page and hitting the green Create button at the bottom. Once the new data starts going into ElasticSearch, the button should appear. If it does not, then call Houston, because there is a problem.
 
