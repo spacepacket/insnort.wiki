@@ -127,16 +127,6 @@ Screenshot of Snort Dashboard in Kibana:
 
 ![Snort Kibana Dashboard](https://raw.githubusercontent.com/spacepacket/hindsight/master/SnortDashboard.gif)
 
+**Performance**
 
-
-
-
-
-
-
-
-
-
-
-
-
+Savvius Insight is designed for small to medium sized remote office/retail/warehouse locations, where it can be connected inline to a 1G network, and pass 1G through the bridge, and process 100Mbps of it. Most networks like these are running well below 50Gbps, maybe around 20Gbps. But at full capacity, Savvius Insight is working really hard, using most of the memory, and firing on all cores. So the question becomes, what effect does adding Snort into the mix have on performance? This is an important question, because if you have Savvius Insight connected inline to your network, you do not want to overload it, and risk losing packets going through the bridge. Having said that, I have not seen a case where Insight did not pass all the packets through the bridge, even if packets were dropped in analysis. What I have seen though, when adding more software, is for memory usage to go beyond 8G, which results in swapping, which slows things down. An option to avoid that is to increase the RAM from 8G to 16G. 
