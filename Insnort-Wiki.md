@@ -21,7 +21,7 @@ hiddenmenu
 
 title Savvius Insight 9.2.2 (9.2.2-13-v1)
         root (hd0,0)
-        kernel /boot/vmlinuz-insight-9.2.2-13-v1 root=LABEL=BOOT module=insight-9.2.2-13-v1 boot=live ip=frommedia live-config=hostname,locales,openssh-server live-media-path=images nofastboot noeject quickreboot silent biosdevname=0 console=tty1 console=ttyS0,115200n8 PERSIST`      
+        kernel /boot/vmlinuz-insight-9.2.2-13-v1 root=LABEL=BOOT module=insight-9.2.2-13-v1 boot=live ip=frommedia live-config=hostname,locales,openssh-server live-media-path=images nofastboot noeject quickreboot silent biosdevname=0 console=tty1 console=ttyS0,115200n8 PERSIST     
 initrd /boot/initrd-insight-9.2.2-13-v1
 </pre>
 
