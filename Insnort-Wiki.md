@@ -36,7 +36,13 @@ sudo apt-get update
 sudo apt-get install snort
 </pre>
 
-This is also not a tutorial on snort, but here are the steps I used to configure it. When snort is running you can do a ps and see all of the parameters it uses.  By default, snort writes alerts to a binary unified2 formatted file, which is not what we want for this use case. So kill snort, and run it with the ‘-A fast’ parameter in order to create simple logs in /var/log/snort/alert. I believe that along with lots of others ways to customize snort, you can also configure it for -A fast most in the snort.conf file. Once snort is running with the -A fast parameter, tail your /var/log/snort/alert file and ensure that you have alerts in there that look something like this:
+This is also not a tutorial on snort, but here are the steps I used to configure it. When snort is running you can do a ps and see all of the parameters it uses.  By default, snort writes alerts to a binary unified2 formatted file, which is not what we want for this use case. So kill snort, and run it with the ‘-A fast’ parameter in order to create simple logs in /var/log/snort/alert. I believe that along with lots of others ways to customize snort, you can also configure it for -A fast most in the snort.conf file. Below is an example of what your snort command might look like.
+
+<pre>
+/usr/sbin/snort -m 027 -D -d -l /var/log/snort -u snort -g snort -c /etc/snort/snort.conf -S HOME_NET=[10.4.0.0/16] -A fast -i bridge
+</pre>
+
+Once snort is running with the -A fast parameter, tail your /var/log/snort/alert file and ensure that you have alerts in there that look something like this:
 
 <pre>
 08/16-15:29:14.083072  [**] [1:2925:3] INFO web bug 0x0 gif attempt [**] [Classification: Misc activity] [Priority: 3] {TCP} 162.248.16.24:80 -> 10.4.2.52:63901
@@ -58,6 +64,7 @@ input {
 }
 
 filter {
+   if ([type] == "snort") {
         grok {
               match => { "message" => "^%{DATA:logtimestamp}\s+\[\*\*\]\s+\[%{INT:gid}:%{INT:sid}:%{INT:rid}\]\s+%{DATA:alert}\s\[\*\*\]\s+\[Classification:\s+%{DATA:classification}\]\s+\[Priority:\s+%{INT:priority}\]\s+\{%{DATA:protocol}\}\s+%{IP:SrcIp}:%{INT:SrcPort}\s+->\s+%{IP:DstIp}:%{INT:DstPort}" }
               match => { "message" => "^%{DATA:logtimestamp}\s+\[\*\*\]\s+\[%{INT:gid}:%{INT:sid}:%{INT:rid}\]\s+%{DATA:alert}\s\[\*\*\]\s+\[Classification:\s+%{DATA:classification}\]\s+\[Priority:\s+%{INT:priority}\]\s+\{%{DATA:protocol}\}\s+%{IP:SrcIp}\s+->\s+%{IP:DstIp}" }
@@ -92,10 +99,13 @@ filter {
         if [priority] == 1 { mutate { add_field => { "severity" => "High" } } }
         if [priority] == 2 { mutate { add_field => { "severity" => "Medium" } } }
         if [priority] == 3 { mutate { add_field => { "severity" => "Low" } } }
+   }
 }
 
 output {
+   if ([type] == "snort") {
         elasticsearch {  hosts => ["localhost:9200"] }
+   }
 }
 </pre>
 
